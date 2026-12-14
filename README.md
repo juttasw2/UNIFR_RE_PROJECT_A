@@ -65,7 +65,7 @@ Start the server with `npm run present` (production build: the app loads in abou
 | 10 S4 Data protection | next day 14:00 | Thomas filters the access log by Paul and exports it (live) |
 | 11–12 Conclusion (1–2 min) | – | Test results; the project (done, limits, next) and the use of AI; questions |
 
-The code slide reads the real source file, so the excerpts always match the repository. The presentation is loaded only on `/present`; the app itself does not contain it.
+The code slide reads the real source file, so the excerpts always match the repository. The presentation is loaded only on `/present`; the app itself does not contain it. Its code is kept apart in [presentation/](presentation/README.md), which explains how the slide system works.
 
 Outside the presentation the app works as usual: sign in as any demo account. Signing in (or restarting the server) starts the story clock again from where the presentation left it, so readings, trends and the 10-minute escalation move with real time.
 
@@ -117,8 +117,7 @@ CareFlow/
 │   ├── simulator.ts               monitor simulator
 │   └── server.ts                  entry point and escalation scheduler
 ├── client/                        React web app (design D), built with Vite
-│   └── src/present/               presentation for the A2 talk only (slides and live steps), not part of Release 1
-├── scripts/                       PDF export of the presentation
+├── presentation/                  slide system for the A2 talk only, not part of Release 1 (see its README)
 ├── tests/
 │   ├── unit/                      services and NEWS2
 │   ├── integration/               HTTP API, roles, non-functional requirements

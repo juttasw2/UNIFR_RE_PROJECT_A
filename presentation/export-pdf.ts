@@ -11,7 +11,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Browser, type Page } from "@playwright/test";
-import { STEPS } from "../client/src/present/steps";
+import { STEPS } from "./src/steps";
 
 const BASE = process.env.CAREFLOW_URL ?? "http://localhost:3000";
 const OUT = path.resolve(process.argv[2] ?? "CareFlow-presentation.pdf");

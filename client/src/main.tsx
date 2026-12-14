@@ -189,7 +189,7 @@ function NotFound({ startPage }: { startPage: string }) {
 
 // The presentation is its own page, loaded only there: it needs no session, its device frames act as the personas.
 const presenting = location.pathname === "/present" && !EMBED;
-const Presentation = lazy(() => import("./present/Presentation").then((m) => ({ default: m.Presentation })));
+const Presentation = lazy(() => import("../../presentation/src/Presentation").then((m) => ({ default: m.Presentation })));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

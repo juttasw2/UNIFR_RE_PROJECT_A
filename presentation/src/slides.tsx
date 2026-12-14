@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { CATEGORY_NAME, REQUIREMENTS, type RequirementCategory } from "../../../shared/requirements";
-import { VERIFICATION } from "../../../shared/verification";
-import { alarmLevel, riskOf, scoreConsciousness, scoreOxygen, scoreVital } from "../../../shared/news2";
-import news2Source from "../../../shared/news2.ts?raw";
-import { Icon, Logo, type IconName } from "../ui/Icon";
+import { CATEGORY_NAME, REQUIREMENTS, type RequirementCategory } from "../../shared/requirements";
+import { VERIFICATION } from "../../shared/verification";
+import { alarmLevel, riskOf, scoreConsciousness, scoreOxygen, scoreVital } from "../../shared/news2";
+import news2Source from "../../shared/news2.ts?raw";
+import { Icon, Logo, type IconName } from "../../client/src/ui/Icon";
 import { CodeBlock, excerpt, lines as sourceLines } from "./code";
 import { STEPS, type SlideId } from "./steps";
 

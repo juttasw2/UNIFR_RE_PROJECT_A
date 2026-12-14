@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { REQUIREMENT_BY_ID } from "../../../shared/requirements";
-import { formatTime } from "../../../shared/time";
-import type { DemoDto } from "../../../shared/types";
-import { api, errorText, post } from "../lib/api";
-import type { PresentMessage } from "../lib/embed";
-import { playAlarm, unlockAudio } from "../lib/sound";
-import { Icon, Logo } from "../ui/Icon";
+import { REQUIREMENT_BY_ID } from "../../shared/requirements";
+import { formatTime } from "../../shared/time";
+import type { DemoDto } from "../../shared/types";
+import { api, errorText, post } from "../../client/src/lib/api";
+import type { PresentMessage } from "../../client/src/lib/embed";
+import { playAlarm, unlockAudio } from "../../client/src/lib/sound";
+import { Icon, Logo } from "../../client/src/ui/Icon";
 import { Slide } from "./slides";
 import { CHAPTERS, STEPS, type ChapterId, type Device, type FrameSpec, type LiveStep, type Step } from "./steps";
 import "./present.css";
