@@ -10,3 +10,10 @@ playwright-report/
 *.db-shm
 CareFlow-presentation.pdf
 .claude/
+
+# Course materials, lecturer feedback and personal notes: kept locally, not part of the project
+/*.pdf
+/*.docx
+/REIS_W*.txt
+/Feedback.txt
+/Cue sheet.md

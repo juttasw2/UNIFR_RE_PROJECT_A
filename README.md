@@ -106,7 +106,7 @@ CareFlow/
 │   ├── design.md                  deployment diagram, domain model, API, design decisions
 │   ├── task-planning.md           increments, tasks, demo script
 │   └── traceability.md            status, test evidence, deviations, A1 feedback
-├── docs/                          revised A1 figures: Figure 3 alarm state machine, Figure 6 deployment (draw.io source and PNG)
+├── docs/                          revised A1 figures (Figure 3 alarm state machine, Figure 6 deployment; draw.io and PNG) and the design directions (PDF)
 ├── shared/                        NEWS2, ward time and shifts, access rules, requirement catalogue, API types
 ├── server/src/
 │   ├── model.ts                   domain model (A1 Figure 5)

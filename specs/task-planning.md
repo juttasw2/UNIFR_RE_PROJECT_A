@@ -60,7 +60,7 @@ Status: ✅ done · 🔄 in progress · ⏳ open
 
 | # | Task | Spec | Owner | Status |
 | --- | --- | --- | --- | --- |
-| 5.1 | Design D ("Product") token system and components in React | `CareFlow design directions.pdf` | | ✅ |
+| 5.1 | Design D ("Product") token system and components in React | `docs/CareFlow design directions.pdf` | | ✅ |
 | 5.2 | Shell: sidebar per role, top bar, search (Ctrl K), toasts | – | | ✅ |
 | 5.3 | Requirement ID tags on every screen and a Requirements page | traceability.md | | ✅ |
 | 5.4 | Story of scenarios S1–S4 and the story clock | design.md D11 | | ✅ |
