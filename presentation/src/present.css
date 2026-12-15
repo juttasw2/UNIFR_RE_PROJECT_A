@@ -57,7 +57,10 @@
 .device-screen {
   position: absolute;
   inset: 0;
+  /* clip, not hidden: the scaled iframe still counts as 1280 px wide, and a hidden box can be
+     scrolled when focus moves inside the app, which shifted the whole screen sideways. */
   overflow: hidden;
+  overflow: clip;
   border-radius: 14px;
   background: var(--panel);
   box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.08), 0 24px 48px -12px rgba(16, 24, 40, 0.22);
