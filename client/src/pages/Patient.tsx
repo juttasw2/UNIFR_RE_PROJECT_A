@@ -446,7 +446,7 @@ function Observations({ list, onAdd }: { list: ManualObservationDto[]; onAdd?: (
         </Empty>
       ) : (
         <div className="table-wrap">
-          <table className="table">
+          <table className="table stack-sm">
             <thead>
               <tr>
                 <th>Time</th>
@@ -458,17 +458,17 @@ function Observations({ list, onAdd }: { list: ManualObservationDto[]; onAdd?: (
             <tbody>
               {list.map((o, i) => (
                 <tr key={o.id}>
-                  <td className="num">
+                  <td className="num" data-label="Time">
                     {formatDateTime(o.recordedAt)}
                     {i === 0 && <span className="sub">Current value</span>}
                   </td>
-                  <td>
+                  <td data-label="Consciousness">
                     {CONSCIOUSNESS_LABEL[o.consciousness]} <span className={`pts${o.consciousness === "alert" ? "" : " p3"}`}>{o.consciousness === "alert" ? 0 : 3}</span>
                   </td>
-                  <td>
+                  <td data-label="Breathing">
                     {o.supplementalOxygen ? "Supplemental oxygen" : "Room air"} <span className={`pts${o.supplementalOxygen ? " p2" : ""}`}>{o.supplementalOxygen ? 2 : 0}</span>
                   </td>
-                  <td>{o.recordedBy}</td>
+                  <td data-label="Entered by">{o.recordedBy}</td>
                 </tr>
               ))}
             </tbody>
@@ -515,7 +515,7 @@ function AlarmHistory({ alarms }: { alarms: AlarmDto[] }) {
   }
   return (
     <section className="card table-wrap">
-      <table className="table">
+      <table className="table stack-sm">
         <thead>
           <tr>
             <th>Raised</th>
@@ -529,23 +529,23 @@ function AlarmHistory({ alarms }: { alarms: AlarmDto[] }) {
         <tbody>
           {alarms.map((a) => (
             <tr key={a.id}>
-              <td className="num nowrap">{formatDateTime(a.raisedAt)}</td>
-              <td>
+              <td className="num nowrap" data-label="Raised">{formatDateTime(a.raisedAt)}</td>
+              <td data-label="Trigger">
                 {a.triggerTotal >= 5 ? `NEWS2 ${a.triggerTotal}` : `Red score (NEWS2 ${a.triggerTotal})`}
                 <span className="sub">{a.triggerSummary}</span>
               </td>
-              <td>
+              <td data-label="Priority">
                 <PriorityPill priority={a.priority} />
               </td>
-              <td>
+              <td data-label="Status">
                 <AlarmPill alarm={a} />
               </td>
-              <td className="small">
+              <td className="small" data-label="Response">
                 {a.acknowledgedAt && <div>Acknowledged {formatTime(a.acknowledgedAt)}, {a.acknowledgedBy}</div>}
                 {a.escalatedAt && <div>Escalated {formatTime(a.escalatedAt)}{a.escalatedTo ? `, ${a.escalatedTo}` : ""}</div>}
                 {a.closedAt && <div>Closed {formatTime(a.closedAt)}, {a.closedBy}</div>}
               </td>
-              <td className="small" style={{ maxWidth: 320 }}>
+              <td className="small" data-label="Closing note" style={{ maxWidth: 320 }}>
                 {a.closingNote ?? <span className="muted">{alarmStateLabel(a)}</span>}
               </td>
             </tr>

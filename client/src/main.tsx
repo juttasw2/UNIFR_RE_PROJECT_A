@@ -28,6 +28,9 @@ import { Icon } from "./ui/Icon";
 import { Empty, Req, Spinner, ToastProvider } from "./ui/kit";
 import "./styles.css";
 
+// In a device frame of the presentation, tablets and phones get overlay-style (hidden) scrollbars.
+if (EMBED) document.documentElement.dataset.device = EMBED.device;
+
 const EXPIRED = "Your session ended after 15 minutes without activity. Please sign in again.";
 
 function App() {

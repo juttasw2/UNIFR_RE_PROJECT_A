@@ -2734,10 +2734,12 @@ table.table {
     padding: 16px 14px 40px;
   }
 
+  /* minmax(0, 1fr), not 1fr: otherwise the tab row (it scrolls sideways) stretches the column
+     past the screen edge on a phone. */
   .grid-2,
   .grid-2.even,
   .form-grid.log-filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .login {
@@ -2761,6 +2763,108 @@ table.table {
   .req-detail .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Phones: the search becomes an icon button, and the Requirement IDs switch (a presentation aid
+   that already has its label hidden) leaves the top bar to the clock, sound and alarms. */
+@media (max-width: 480px) {
+  .search-trigger {
+    flex: none;
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-trigger span,
+  .topbar .switch {
+    display: none;
+  }
+
+  /* Card headings with controls (the trend's chart and period switches) wrap to a second line
+     instead of breaking words. */
+  .card-head {
+    flex-wrap: wrap;
+  }
+
+  .card-head h2,
+  .segmented button {
+    white-space: nowrap;
+  }
+
+  /* Tabs fit the width of a phone instead of scrolling sideways. */
+  .tabs {
+    gap: 0;
+  }
+
+  .tabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 3px;
+    font-size: 13px;
+  }
+
+  /* Tables marked stack-sm: each row becomes a block of label and value lines, so nothing
+     scrolls sideways. The label comes from the cell's data-label. */
+  .table.stack-sm thead {
+    display: none;
+  }
+
+  .table.stack-sm,
+  .table.stack-sm tbody,
+  .table.stack-sm tr,
+  .table.stack-sm td {
+    display: block;
+    width: 100%;
+  }
+
+  .table.stack-sm tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table.stack-sm tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table.stack-sm td {
+    position: relative;
+    max-width: none !important;
+    padding: 4px 16px 4px 124px;
+    border: 0;
+    white-space: normal;
+  }
+
+  .table.stack-sm td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 16px;
+    width: 100px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Banner buttons go below the text instead of squeezing it into a narrow column. */
+  .banner {
+    flex-wrap: wrap;
+  }
+
+  .banner .body {
+    flex-basis: calc(100% - 46px);
+  }
+
+  .banner .btns {
+    margin-left: 46px;
+  }
+}
+
+/* Device frames of the presentation: touch devices show no permanent scrollbars. */
+html[data-device="tablet"],
+html[data-device="tablet"] *,
+html[data-device="phone"],
+html[data-device="phone"] * {
+  scrollbar-width: none;
 }
 
 @media print {
