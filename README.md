@@ -23,8 +23,8 @@ Every screen shows the IDs of the requirements it implements (switch *Requiremen
 Requirements: [Node.js](https://nodejs.org/) 24 (22.13 or newer works; CareFlow uses the built-in `node:sqlite`) and Git.
 
 ```bash
-git clone https://github.com/juttasw2/CareFlow.git
-cd CareFlow
+git clone https://github.com/juttasw2/UNIFR_RE_PROJECT_A.git
+cd UNIFR_RE_PROJECT_A
 npm install
 ```
 
@@ -99,7 +99,7 @@ Latest local run: 131 unit, 46 integration and 7 end-to-end tests passed. Measur
 ## Repository structure
 
 ```
-CareFlow/
+UNIFR_RE_PROJECT_A/
 ├── specs/                         SDD specifications
 │   ├── system-overview.md         goal or product vision, personas, scenarios, flows, use cases
 │   ├── requirements/              fr-c1 … fr-c4 and nfr.md (match shared/requirements.ts)
