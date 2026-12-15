@@ -11,7 +11,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Browser, type Page } from "@playwright/test";
-import { STEPS } from "./src/steps";
+import { STEPS, stepNumber } from "./src/steps";
 
 const BASE = process.env.CAREFLOW_URL ?? "http://localhost:3000";
 const OUT = path.resolve(process.argv[2] ?? "CareFlow-presentation.pdf");
@@ -28,7 +28,8 @@ async function launch(): Promise<Browser> {
 
 /** Waits until the step is shown: right address, no loading overlay, every visible frame rendered. */
 async function settle(page: Page, n: number) {
-  await page.waitForFunction((n) => location.hash === `#${n}` && !document.querySelector(".present-busy, .present-transition"), n, { timeout: 30_000 });
+  const hash = `#${stepNumber(n - 1)}`;
+  await page.waitForFunction((h) => location.hash === h && !document.querySelector(".present-busy, .present-transition"), hash, { timeout: 30_000 });
   if (STEPS[n - 1].kind !== "live") return page.waitForTimeout(600);
   await page.waitForFunction(() => {
     const frames = Array.from(document.querySelectorAll<HTMLIFrameElement>(".device:not(.off) iframe"));
@@ -44,7 +45,7 @@ async function main() {
   if (!status?.ok()) throw new Error(`No CareFlow server in demo mode at ${BASE}. Start it with "npm run dev" first.`);
 
   const shots: string[] = [];
-  await page.goto(`${BASE}/present?export#1`);
+  await page.goto(`${BASE}/present?export#0`);
   for (let n = 1; n <= STEPS.length; n++) {
     if (n > 1) await page.keyboard.press("ArrowRight");
     await settle(page, n);

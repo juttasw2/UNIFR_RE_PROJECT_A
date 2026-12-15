@@ -7,7 +7,7 @@ import type { PresentMessage } from "../../client/src/lib/embed";
 import { playAlarm, unlockAudio } from "../../client/src/lib/sound";
 import { Icon, Logo } from "../../client/src/ui/Icon";
 import { Slide } from "./slides";
-import { CHAPTERS, STEPS, type ChapterId, type Device, type FrameSpec, type LiveStep, type Step } from "./steps";
+import { CHAPTERS, NUMBERED, STEPS, stepIndex, stepNumber, type ChapterId, type Device, type FrameSpec, type LiveStep, type Step } from "./steps";
 import "./present.css";
 
 /**
@@ -34,8 +34,8 @@ const frameKey = (f: FrameSpec) => `${f.as}:${f.device}`;
 const ALL_FRAMES: FrameSpec[] = [...new Map(STEPS.flatMap((s) => (s.kind === "live" ? s.frames : [])).map((f) => [frameKey(f), f])).values()];
 
 function stepFromHash(): number {
-  const n = Number(location.hash.replace("#", ""));
-  return Number.isInteger(n) && n >= 1 && n <= STEPS.length ? n - 1 : 0;
+  const n = Number(location.hash.replace("#", "") || "0");
+  return Number.isInteger(n) && n >= 0 && n <= NUMBERED ? stepIndex(n) : 0;
 }
 
 export function Presentation() {
@@ -104,7 +104,7 @@ export function Presentation() {
         if (next.sound && target > index && !EXPORT) setTimeout(() => playAlarm(next.sound!), 250);
       }
       setIndex(target);
-      history.replaceState(null, "", `#${target + 1}`);
+      history.replaceState(null, "", `#${stepNumber(target)}`);
       setError(null);
     } catch (err) {
       setError(errorText(err));
@@ -404,7 +404,7 @@ function StoryBar({
         </div>
         <div className="story-nav">
           <span className="story-count num">
-            {index + 1} / {STEPS.length}
+            {stepNumber(index)} / {NUMBERED}
           </span>
           <button className="btn" onClick={onBack} disabled={busy || index === 0} aria-label="Previous step">
             <Icon name="chevronLeft" size={18} />
@@ -442,7 +442,7 @@ function StepMenu({ index, onJump, onClose }: { index: number; onJump: (i: numbe
             {STEPS.map((s, i) =>
               s.chapter === c ? (
                 <button key={i} className={`step-item${i === index ? " active" : ""}`} onClick={() => onJump(i)}>
-                  <span className="num muted">{i + 1}</span>
+                  <span className="num muted">{stepNumber(i)}</span>
                   <span className="grow">{s.title}</span>
                   {s.kind === "live" ? <span className="num muted small">{s.time}</span> : <Icon name="file" size={14} className="muted" />}
                 </button>

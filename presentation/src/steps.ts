@@ -56,10 +56,10 @@ const nadia = (path: string): FrameSpec => ({ as: "nadia.rossier", device: "tabl
 const thomas = (path: string): FrameSpec => ({ as: "thomas.brunner", device: "desktop", path, caption: "Thomas Brunner · administrator" });
 
 /**
- * 14 steps for 15 minutes, in the three parts the lecturer asked for:
- * introduction: a black screen, the hook, then goal, main requirements, system overview and NEWS2 (4 to 5 min, steps 1 to 6);
- * live demo of S1 to S4 with the NEWS2 algorithm shown right after its alarm (8 to 9 min, steps 7 to 12);
- * conclusion on the results, the project and the use of AI (1 to 2 min, steps 13 and 14).
+ * Step 0 (black screen, then the hook) and 12 numbered steps for 15 minutes, in the three parts the lecturer asked for:
+ * introduction with the hook, goal, main requirements, system overview and NEWS2 (4 to 5 min, steps 0 to 4);
+ * live demo of S1 to S4 with the NEWS2 algorithm shown right after its alarm (8 to 9 min, steps 5 to 10);
+ * conclusion on the results, the project and the use of AI (1 to 2 min, steps 11 and 12).
  */
 export const STEPS: Step[] = [
   { kind: "slide", chapter: "intro", slide: "hook-dark", title: "Opening" },
@@ -107,3 +107,12 @@ export const STEPS: Step[] = [
   { kind: "slide", chapter: "close", slide: "verification", title: "Every requirement, tested" },
   { kind: "slide", chapter: "close", slide: "conclusion", title: "Conclusion and use of AI" },
 ];
+
+/** The opening (black screen and hook) is step 0, so the title slide stays step 1. */
+export const OPENING = STEPS.filter((s) => s.kind === "slide" && (s.slide === "hook-dark" || s.slide === "hook")).length;
+/** Number of the steps after the opening. */
+export const NUMBERED = STEPS.length - OPENING;
+/** Shown number of the step at this index (0 for the opening), also used in the address (#n). */
+export const stepNumber = (index: number) => Math.max(0, index - OPENING + 1);
+/** Index of the step with this number; #0 opens the black screen. */
+export const stepIndex = (n: number) => (n === 0 ? 0 : n + OPENING - 1);
