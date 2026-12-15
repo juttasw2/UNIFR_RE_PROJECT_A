@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { PARAMETER_INFO, type VitalParameter } from "../../../shared/news2";
+import { PARAMETER_INFO, scoreVital, type VitalParameter } from "../../../shared/news2";
 import { formatTime, wardParts } from "../../../shared/time";
 import type { TrendDto, TrendPoint } from "../../../shared/types";
 
@@ -253,22 +253,29 @@ export function VitalMultiples({ trend }: { trend: TrendDto }) {
         const pts = trend.vitals[p];
         const last = pts[pts.length - 1];
         const values = pts.map((x) => x.v);
+        const fmt = (v: number) => (p === "temperature" ? v.toFixed(1) : String(Math.round(v)));
+        const points = last ? scoreVital(p, last.v) : null;
+        const [lo, hi] = NORMAL[p];
         return (
           <div key={p} className="multiple">
             <div className="head">
               <span>{PARAMETER_INFO[p].label}</span>
-              <span>
-                <b className="num">{last ? (p === "temperature" ? last.v.toFixed(1) : Math.round(last.v)) : "–"}</b> {PARAMETER_INFO[p].unit}
+              <span className="row" style={{ gap: 6 }}>
+                <span>
+                  <b className="num">{last ? fmt(last.v) : "–"}</b> {PARAMETER_INFO[p].unit}
+                </span>
+                {points !== null && (
+                  <span className={`pts${points ? ` p${points}` : ""}`} title="NEWS2 points for the latest value">
+                    {points} {points === 1 ? "pt" : "pts"}
+                  </span>
+                )}
               </span>
             </div>
             {pts.length > 1 ? <Mini points={pts} p={p} from={from} to={to} /> : <div className="muted small" style={{ height: 64, display: "grid", placeItems: "center" }}>No readings</div>}
             <div className="head" style={{ marginTop: 2 }}>
-              <span>
-                {values.length ? `${p === "temperature" ? Math.min(...values).toFixed(1) : Math.round(Math.min(...values))} to ${p === "temperature" ? Math.max(...values).toFixed(1) : Math.round(Math.max(...values))}` : ""}
-              </span>
-              <span>
-                0 points: {NORMAL[p][0]}
-                {p === "oxygenSaturation" ? "+" : `–${NORMAL[p][1]}`}
+              <span title="Lowest and highest value in the shown period">{values.length ? `Range ${fmt(Math.min(...values))}–${fmt(Math.max(...values))}` : ""}</span>
+              <span title="The green band: values that score 0 points in NEWS2">
+                Normal (0 pts): {p === "oxygenSaturation" ? `${lo}+` : `${p === "temperature" ? lo.toFixed(1) : lo}–${p === "temperature" ? hi.toFixed(1) : hi}`}
               </span>
             </div>
           </div>
