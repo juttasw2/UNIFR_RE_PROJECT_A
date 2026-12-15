@@ -10,6 +10,10 @@ import { STEPS, type SlideId } from "./steps";
 /** Slides of the presentation, in design D. Content from specs/system-overview.md, design.md and traceability.md. */
 export function Slide({ id }: { id: SlideId }) {
   switch (id) {
+    case "hook-dark":
+      return <section className="slide slide-hook" aria-label="Black screen" />;
+    case "hook":
+      return <HookSlide />;
     case "title":
       return <TitleSlide />;
     case "requirements":
@@ -52,6 +56,21 @@ const PROBLEMS: { icon: IconName; text: string }[] = [
   { icon: "bell", text: "Bedside alarms stay in the room, not where the nurse is" },
   { icon: "clipboard", text: "Handover on paper: details get lost at every change of shift" },
 ];
+
+/** Opening hook on a black screen, before the title slide. */
+function HookSlide() {
+  return (
+    <section className="slide slide-hook">
+      <p className="hook-line">
+        <b>1 in 3</b> preventable hospital deaths is due to inadequate monitoring.
+      </p>
+      <p className="hook-source">
+        National Institute for Health and Care Research. (2020, August). <i>Early warning scores used in hospitals must be based on sound science</i>. NIHR
+        Evidence. https://evidence.nihr.ac.uk/alert/early-warning-scores-used-in-hospitals-must-be-based-on-sound-science
+      </p>
+    </section>
+  );
+}
 
 function TitleSlide() {
   return (

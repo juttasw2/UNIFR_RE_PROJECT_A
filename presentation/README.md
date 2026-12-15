@@ -16,7 +16,7 @@ Open http://localhost:3000/present. **→ / Space / PageDown** next, **← / Pag
 
 | File | Role |
 | --- | --- |
-| [src/steps.ts](src/steps.ts) | The script: 12 steps, each a **slide** or a **live step**. A live step names a moment of the story (minutes from midnight of the night of scenario S2), the personas and pages to show, the text, a hint for what to click, the requirement IDs and an optional alarm tone. |
+| [src/steps.ts](src/steps.ts) | The script: 14 steps, each a **slide** or a **live step**. A live step names a moment of the story (minutes from midnight of the night of scenario S2), the personas and pages to show, the text, a hint for what to click, the requirement IDs and an optional alarm tone. |
 | [src/Presentation.tsx](src/Presentation.tsx) | The player: navigation, chapter bar, transitions, sound, and the device frames (tablet, phone, desktop). |
 | [src/slides.tsx](src/slides.tsx) | The slides. Their content comes from the app's own data: the requirement catalogue (`shared/requirements.ts`), the test results (`shared/verification.ts`) and the NEWS2 functions (`shared/news2.ts`). |
 | [src/code.tsx](src/code.tsx) | Cuts code excerpts from the real source file (Vite `?raw` import), so the code slide always matches the repository. |

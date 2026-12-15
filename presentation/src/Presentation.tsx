@@ -50,6 +50,8 @@ export function Presentation() {
   const positionRef = useRef<number | null>(null);
   const goingRef = useRef(false);
   const step = STEPS[index];
+  /** The opening (black screen and hook): no story bar, and a click anywhere goes on. */
+  const dark = step.kind === "slide" && (step.slide === "hook-dark" || step.slide === "hook");
 
   useEffect(() => {
     document.title = "CareFlow · Presentation";
@@ -183,8 +185,8 @@ export function Presentation() {
   const resolve = useCallback((path: string) => path.replace(/\{(\w+)\}/g, (_, k: string) => ids[k] ?? k), [ids]);
 
   return (
-    <div className={`present${EXPORT ? " exporting" : ""}`}>
-      <div className={`present-stage${step.kind === "slide" ? " slide-mode" : ""}`}>
+    <div className={`present${EXPORT ? " exporting" : ""}${dark ? " dark" : ""}`}>
+      <div className={`present-stage${step.kind === "slide" ? " slide-mode" : ""}`} onClick={dark ? next : undefined}>
         {step.kind === "slide" && <Slide id={step.slide} />}
         <LiveStage step={step.kind === "live" ? step : null} frames={frames} resolve={resolve} />
         {transition && (
@@ -199,7 +201,7 @@ export function Presentation() {
           </div>
         )}
       </div>
-      <StoryBar
+      {!dark && <StoryBar
         index={index}
         step={step}
         demo={demo}
@@ -213,7 +215,7 @@ export function Presentation() {
           setMenu(false);
           void go(i);
         }}
-      />
+      />}
     </div>
   );
 }

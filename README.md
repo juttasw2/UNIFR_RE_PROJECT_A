@@ -49,7 +49,7 @@ Open http://localhost:3000 and sign in with a demo account, or click one of the 
 
 ### Presentation mode (demo mode)
 
-Start the server with `npm run present` (production build: the app loads in about 0.1 s instead of several seconds in development mode), then open http://localhost:3000/present, or *Start the presentation* on the sign-in page, or *Presentation* in the sidebar. It is a 12-step talk of about 15 minutes in the three parts the lecturer asked for: an introduction, a live demonstration of the four scenarios of the specification (they follow Paul Rochat through one night) with the NEWS2 algorithm as code excerpt, and a conclusion on the project and the use of AI.
+Start the server with `npm run present` (production build: the app loads in about 0.1 s instead of several seconds in development mode), then open http://localhost:3000/present, or *Start the presentation* on the sign-in page, or *Presentation* in the sidebar. It is a 14-step talk of about 15 minutes in the three parts the lecturer asked for: an introduction, a live demonstration of the four scenarios of the specification (they follow Paul Rochat through one night) with the NEWS2 algorithm as code excerpt, and a conclusion on the project and the use of AI. It opens on a black screen; the next click shows the hook (1 in 3 preventable hospital deaths is due to inadequate monitoring), the one after that the title slide.
 
 - **→, Space, PageDown** next step; **←, PageUp** back; **F** full screen; **≡** jump to any step. A presenter remote works.
 - On a live step the ward is set to that moment of the story (the server replays the night through the real services in about a second, in one database transaction) and the story clock **stands still**, so nothing changes while you talk.
@@ -69,7 +69,7 @@ The code slide reads the real source file, so the excerpts always match the repo
 
 Outside the presentation the app works as usual: sign in as any demo account. Signing in (or restarting the server) starts the story clock again from where the presentation left it, so readings, trends and the 10-minute escalation move with real time.
 
-**PDF handout.** With the server running, `npm run present:pdf` saves all 12 steps as `CareFlow-presentation.pdf`, one page per step and without buttons or click hints (the same view as `/present?export`).
+**PDF handout.** With the server running, `npm run present:pdf` saves all 14 steps as `CareFlow-presentation.pdf`, one page per step and without buttons or click hints (the same view as `/present?export`).
 
 ### Configuration
 

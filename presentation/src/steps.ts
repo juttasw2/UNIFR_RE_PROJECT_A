@@ -15,7 +15,7 @@ export interface FrameSpec {
   caption: string;
 }
 
-export type SlideId = "title" | "requirements" | "news2" | "architecture" | "code-news2" | "verification" | "conclusion";
+export type SlideId = "hook-dark" | "hook" | "title" | "requirements" | "news2" | "architecture" | "code-news2" | "verification" | "conclusion";
 
 interface Base {
   chapter: ChapterId;
@@ -56,12 +56,14 @@ const nadia = (path: string): FrameSpec => ({ as: "nadia.rossier", device: "tabl
 const thomas = (path: string): FrameSpec => ({ as: "thomas.brunner", device: "desktop", path, caption: "Thomas Brunner · administrator" });
 
 /**
- * 12 steps for 15 minutes, in the three parts the lecturer asked for:
- * introduction with goal, main requirements, system overview and NEWS2 (4 to 5 min, steps 1 to 4);
- * live demo of S1 to S4 with the NEWS2 algorithm shown right after its alarm (8 to 9 min, steps 5 to 10);
- * conclusion on the results, the project and the use of AI (1 to 2 min, steps 11 and 12).
+ * 14 steps for 15 minutes, in the three parts the lecturer asked for:
+ * introduction: a black screen, the hook, then goal, main requirements, system overview and NEWS2 (4 to 5 min, steps 1 to 6);
+ * live demo of S1 to S4 with the NEWS2 algorithm shown right after its alarm (8 to 9 min, steps 7 to 12);
+ * conclusion on the results, the project and the use of AI (1 to 2 min, steps 13 and 14).
  */
 export const STEPS: Step[] = [
+  { kind: "slide", chapter: "intro", slide: "hook-dark", title: "Opening" },
+  { kind: "slide", chapter: "intro", slide: "hook", title: "Hook: 1 in 3 preventable hospital deaths" },
   { kind: "slide", chapter: "intro", slide: "title", title: "CareFlow Release 1: the problem and the goal" },
   { kind: "slide", chapter: "intro", slide: "requirements", title: "Main requirements" },
   { kind: "slide", chapter: "intro", slide: "architecture", title: "System overview", reqs: ["C5-NF3", "C6-NF3"] },
