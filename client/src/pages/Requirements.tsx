@@ -7,7 +7,7 @@ import { Icon } from "../ui/Icon";
 
 const SCENARIOS = [
   { id: "S1", title: "Admission", who: "Léa Fontaine, nurse", steps: "Ward overview › Admit patient › Use scenario S1 data. Paul's tile appears with NEWS2 within seconds." },
-  { id: "S2", title: "Alarm and escalation", who: "Léa, then Dr. Jonas Weber", steps: "Paul reaches NEWS2 6 at 02:40. Do not acknowledge; move the clock 10 minutes. Sign in as Dr. Weber: Escalations shows Paul." },
+  { id: "S2", title: "Alarm and escalation", who: "Léa, then Dr. Jonas Weber", steps: "Paul reaches NEWS2 6 at 02:40. Do not acknowledge; move the clock 10 minutes. Sign in as Dr. Weber: Escalations shows Paul › Close with note › Use scenario S2 note." },
   { id: "S3", title: "Handover", who: "Léa, then Nadia Rossier", steps: "Handover: Léa adds remarks. Nadia checks in for the early shift and confirms each patient." },
   { id: "S4", title: "Data protection request", who: "Thomas Brunner, administrator", steps: "Access log › patient ROCHAT, Paul › Export CSV. The export itself is logged too." },
 ];

@@ -2,12 +2,14 @@ import { useState } from "react";
 import { formatTime } from "../../../shared/time";
 import type { AlarmDto } from "../../../shared/types";
 import { errorText, post } from "../lib/api";
-import { useWard } from "../lib/context";
+import { useSession, useWard } from "../lib/context";
 import { triggerText } from "../lib/format";
 import { Icon } from "./Icon";
 import { Modal, PriorityPill, Req, useToast } from "./kit";
 
 const MAX_NOTE = 1000;
+/** Scenario S2 closing note of Dr. Weber for Paul Rochat (A1 section 2.4; same text as the demo story). */
+const PAUL_NOTE = "Examined at the bedside. Oxygen 2 L/min by nasal cannula prescribed. ECG and chest X-ray in the morning.";
 const SUGGESTIONS = ["Doctor informed and patient reviewed.", "Supplemental oxygen started.", "Measurement repeated, value confirmed.", "Probe repositioned, artefact."];
 
 /** Acknowledge (C2-F3) and close with a note (C2-F5), shared by the ward, alarm and patient screens. */
@@ -57,7 +59,9 @@ function CloseAlarmModal({ alarm, onCancel, onClosed }: { alarm: AlarmDto; onCan
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const toast = useToast();
+  const { meta } = useSession();
   const trimmed = note.trim();
+  const isPaul = meta.demo && /rochat/i.test(alarm.patientName);
 
   const submit = async () => {
     if (!trimmed) {
@@ -88,6 +92,11 @@ function CloseAlarmModal({ alarm, onCancel, onClosed }: { alarm: AlarmDto; onCan
       onClose={onCancel}
       footer={
         <>
+          {isPaul && (
+            <button className="btn ghost left" onClick={() => (setNote(PAUL_NOTE), setError(null))}>
+              <Icon name="play" size={14} /> Use scenario S2 note
+            </button>
+          )}
           <button className="btn" onClick={onCancel}>
             Cancel
           </button>

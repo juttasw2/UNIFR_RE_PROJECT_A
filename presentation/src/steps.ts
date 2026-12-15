@@ -84,7 +84,7 @@ export const STEPS: Step[] = [
     kind: "live", chapter: "S2", minute: 171, time: "02:51", title: "10 minutes without a reaction: escalated",
     transition: "10 minutes later · nobody acknowledged the alarm",
     text: "The server pages Dr. Weber, even with every tablet closed. His phone says why, and the trend shows since when Paul has been deteriorating. He examines Paul and closes the alarm with a required note.",
-    hint: "On the phone: Open patient (trend) → back → Close with note",
+    hint: "On the phone: Open patient (trend) → back → Close with note → Use scenario S2 note → Close alarm",
     reqs: ["C2-F4", "C1-F6", "C2-F5"], sound: "high", frames: [lea("/ward"), weber("/escalations")],
   },
   {

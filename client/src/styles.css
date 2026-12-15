@@ -2193,6 +2193,7 @@ table.table {
 
 .modal-foot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 22px 20px;
@@ -2778,6 +2779,12 @@ table.table {
   .search-trigger span,
   .topbar .switch {
     display: none;
+  }
+
+  /* A scenario preset in a dialog footer (demo mode) takes its own row above Cancel and the main action. */
+  .modal-foot .left {
+    flex-basis: 100%;
+    margin-right: 0;
   }
 
   /* Card headings with controls (the trend's chart and period switches) wrap to a second line
